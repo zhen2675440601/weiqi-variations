@@ -132,7 +132,19 @@ const server = createServer(async (request, response) => {
   response.end(request.method === "HEAD" ? undefined : data);
 });
 
+server.on("error", (error) => {
+  console.error(error.code === "EADDRINUSE"
+    ? `本地端口 ${port} 已被占用。如果弈角已经打开，可以继续用原来的窗口。`
+    : error.message);
+  process.exitCode = 1;
+});
+
 server.listen(port, "127.0.0.1", () => {
-  console.log(`弈角 http://127.0.0.1:${server.address().port}`);
+  const url = `http://127.0.0.1:${server.address().port}`;
+  console.log(`弈角 ${url}`);
   console.log(existsSync(engine) && existsSync(model) ? "KataGo 已配置。" : "可阅读 README.md 配置 KataGo 引擎和模型。");
+  if (process.platform === "win32" && process.env.YIJIAO_OPEN_BROWSER === "1") {
+    spawn("explorer.exe", [url], { stdio: "ignore", windowsHide: true })
+      .on("error", () => console.log(`请在浏览器打开 ${url}`));
+  }
 });

@@ -343,7 +343,7 @@
       return;
     }
     if (window.location.protocol !== "http:" || !["127.0.0.1", "localhost"].includes(window.location.hostname)) {
-      aiAnalysis = { message: "请按使用说明配置本地 KataGo，然后从项目目录运行 npm start。", help: true };
+      aiAnalysis = { message: "Windows 用户可下载 AI 便携版，解压后双击「启动弈角.cmd」。", help: true };
       renderExploration();
       return;
     }
@@ -385,7 +385,7 @@
       aiAnalysis = { candidates, message: `KataGo 搜索 ${result.visits} 次。${scope}${pass}` };
     } catch (error) {
       if (aiAnalysis !== job) return;
-      aiAnalysis = { message: error instanceof SyntaxError || error instanceof TypeError ? "请确认项目目录中的 npm start 正在运行。" : error.message, help: true };
+      aiAnalysis = { message: error instanceof SyntaxError || error instanceof TypeError ? "请确认本地启动窗口仍在运行，再刷新棋盘。" : error.message, help: true };
     }
     renderExploration();
   }

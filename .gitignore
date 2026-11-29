@@ -1,4 +1,6 @@
 /katago/
+/.yijiao-runtime/
+/dist/
 /node_modules/
 /.katago-download/
 /.env
